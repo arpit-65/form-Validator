@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email & Password Validator</title>
+ 
+
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+   background-color: #333;
+  font-family: Arial, sans-serif;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+    color: white;
+  background-color: #3a3737;
+  padding: 30px 40px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+.error-message {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+  display: block;
+}
+
+
+</style>
+
+
+</head>
+<body>
+
+  <div class="container">
+    <form id="LoginForm"novalidate>
+      <h2>Login Form</h2>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <small class="error-message" id="emailError"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <small class="error-message" id="passwordError"></small>
+      </div>
+
+      <button type="submit">Validate</button>
+    </form>
+    <div id="resultMessage">
+        There are errors.
+    </div>
+  </div>
+
+  <script >
+
+    let email = document.querySelector("#email");
+let password = document.querySelector("#password");
+let form = document.getElementById('LoginForm');
+
+form.addEventListener('submit', function(dets) {
+  dets.preventDefault();
+
+  document.querySelector("#emailError").textContent = "";
+  document.querySelector("#passwordError").textContent = "";
+  
+  
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+  let eamilans = emailRegex.test(email.value);
+  let passwordans = passwordRegex.test(password.value);
+
+  let isValid = true;
+
+  if(!eamilans){
+    document.querySelector("#emailError").textContent = "Email is incorrect ";
+    isValid = false;
+  }
+
+  if (!passwordans) {
+    document.querySelector("#passwordError").textContent = " password is incorrect";
+    isValid = false;
+
+  }
+
+  if (isValid) {
+    document.querySelector("#resultMessage").textContent= "Everything is correct"
+  }
+});
+
+
+
+  </script>
+</body>
+</html>
+
+    
+</body>
+</html>
